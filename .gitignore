@@ -40,7 +40,6 @@ htmlcov/
 
 # Jupyter Notebook
 .ipynb_checkpoints/
-*/.ipynb_checkpoints/*
 
 # Environment variables & secrets
 .env

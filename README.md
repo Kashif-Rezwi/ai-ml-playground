@@ -1,19 +1,19 @@
 # ai-ml-playground
 
-A practical, **"no vibe coding"** AI/ML engineering portfolio. Every concept is learned from first principles, tested on real datasets, and turned into clean, readable Python code.
+A hands-on AI/ML learning repo with no vibe coding. I learn each idea from the basics, try it on a real dataset, and turn it into clean, readable Python.
 
-[Program Curriculum](./docs/00-curriculum.md) · [Active Module: 03. Machine Learning](./docs/03-machine-learning.md) · [Documentation Standards](./docs/standards.md)
+[Program Curriculum](./docs/00-curriculum.md) · [Current Module: 03. Machine Learning](./docs/03-machine-learning.md) · [Documentation Standards](./docs/standards.md)
 
 ---
 
 ## Philosophy
 
-Most learning repos turn into copy-pasted notebooks full of boilerplate. This repository takes the opposite approach:
+Most learning repos end up as copy-pasted notebooks full of clutter. This one works differently:
 
-- **No vibe coding:** Understand the intuition, assumptions, and failure modes before using an algorithm.
-- **Real data first:** Every topic is practiced against real datasets stored locally in [`data/`](./data/) rather than toy one-liners.
-- **Clean Python over messy notebooks:** Exploration happens in `explore.ipynb`, and reusable logic is always refactored into `clean_code.py`.
-- **Flat and minimal:** Zero corporate scaffolding—just notes, experiments, clean code, and consistent daily commits.
+- **No vibe coding:** Understand how an algorithm works, what it assumes, and where it breaks before using it.
+- **Real data first:** Every topic is practiced on real datasets kept locally in [`data/`](./data/), not toy one-liners.
+- **Clean Python over messy notebooks:** Experiments live in `explore.ipynb`. Code worth keeping gets cleaned up in `clean_code.py`.
+- **Flat and simple:** Just notes, experiments, clean code, and a commit every day.
 
 ---
 
@@ -36,31 +36,31 @@ Full curriculum details live in [`docs/00-curriculum.md`](./docs/00-curriculum.m
 
 ## 21-Day Machine Learning Sprint Tracker
 
-Covering **9 concept groups (42 topics)** across 2-day sprints, with 3 weekly buffer days (`Day 7`, `Day 14`, `Day 21`) reserved for review and end-to-end integration. See [`docs/03-machine-learning.md`](./docs/03-machine-learning.md) for the detailed topic checklist.
+Nine topic groups (42 topics) over 21 days. Each group gets 2 days, except the heavy Ensemble Learning group, which gets 3. Two buffer days (`Day 7` and `Day 21`) are for review and putting it all together. See [`docs/03-machine-learning.md`](./docs/03-machine-learning.md) for the full topic checklist.
 
 | Done | Day | Group | Focus | Folder |
 | :---: | :---: | :--- | :--- | :--- |
-| [ ] | `Day 1` | Group 01 | Intro to ML, data exploration, missing values & outliers *(notes done)* | [`01_data_preprocessing_and_feature_engineering/`](./03_machine_learning/01_data_preprocessing_and_feature_engineering/) |
-| [ ] | `Day 2` | Group 01 | Categorical encoding, feature scaling, feature engineering & splitting | [`01_data_preprocessing_and_feature_engineering/`](./03_machine_learning/01_data_preprocessing_and_feature_engineering/) |
-| [ ] | `Day 3` | Group 02 | Linear & multivariate regression + gradient optimization | [`02_linear_regression_and_regularization/`](./03_machine_learning/02_linear_regression_and_regularization/) |
+| [ ] | `Day 1` | Group 01 | Intro to ML, exploring data, missing values & outliers *(notes done)* | [`01_data_preprocessing_and_feature_engineering/`](./03_machine_learning/01_data_preprocessing_and_feature_engineering/) |
+| [ ] | `Day 2` | Group 01 | Encoding categories, feature scaling, feature engineering & data splitting | [`01_data_preprocessing_and_feature_engineering/`](./03_machine_learning/01_data_preprocessing_and_feature_engineering/) |
+| [ ] | `Day 3` | Group 02 | Linear & multivariate regression, gradient descent | [`02_linear_regression_and_regularization/`](./03_machine_learning/02_linear_regression_and_regularization/) |
 | [ ] | `Day 4` | Group 02 | Regression metrics, case study, Ridge, Lasso & Elastic Net | [`02_linear_regression_and_regularization/`](./03_machine_learning/02_linear_regression_and_regularization/) |
-| [ ] | `Day 5` | Group 03 | Logistic function, optimization & multiclass classification | [`03_logistic_regression_and_classification/`](./03_machine_learning/03_logistic_regression_and_classification/) |
+| [ ] | `Day 5` | Group 03 | Logistic function, how it learns & multiclass classification | [`03_logistic_regression_and_classification/`](./03_machine_learning/03_logistic_regression_and_classification/) |
 | [ ] | `Day 6` | Group 03 | Classification thresholds & logistic regression case study | [`03_logistic_regression_and_classification/`](./03_machine_learning/03_logistic_regression_and_classification/) |
-| [ ] | `Day 7` | Buffer 1 | **Review & Integration:** Preprocessing + regression/classification pipelines | [`03_machine_learning/`](./03_machine_learning/) |
-| [ ] | `Day 8` | Group 04 | Distance-based learning (KNN classifier/regressor) & Naive Bayes | [`04_knn_naive_bayes_and_svm/`](./03_machine_learning/04_knn_naive_bayes_and_svm/) |
-| [ ] | `Day 9` | Group 04 | Margin optimization, kernel methods & SVM tuning | [`04_knn_naive_bayes_and_svm/`](./03_machine_learning/04_knn_naive_bayes_and_svm/) |
-| [ ] | `Day 10` | Group 05 | Decision tree fundamentals, splitting criteria, classification & regression trees | [`05_decision_trees/`](./03_machine_learning/05_decision_trees/) |
-| [ ] | `Day 11` | Group 05 | Tree pruning techniques & decision tree case study | [`05_decision_trees/`](./03_machine_learning/05_decision_trees/) |
-| [ ] | `Day 12` | Group 06 | Ensemble fundamentals, Bagging, Random Forest tuning & AdaBoost | [`06_ensemble_learning/`](./03_machine_learning/06_ensemble_learning/) |
-| [ ] | `Day 13` | Group 06 | Gradient Boosting, XGBoost, LightGBM, CatBoost, stacking & blending | [`06_ensemble_learning/`](./03_machine_learning/06_ensemble_learning/) |
-| [ ] | `Day 14` | Buffer 2 | **Review & Integration:** Supervised model benchmarking & code cleanup | [`03_machine_learning/`](./03_machine_learning/) |
-| [ ] | `Day 15` | Group 07 | Unsupervised fundamentals, distance metrics, K-Means & hierarchical clustering | [`07_clustering_and_mixture_models/`](./03_machine_learning/07_clustering_and_mixture_models/) |
-| [ ] | `Day 16` | Group 07 | DBSCAN, clustering evaluation, Gaussian Mixture Models (GMM) & reduction need | [`07_clustering_and_mixture_models/`](./03_machine_learning/07_clustering_and_mixture_models/) |
+| [ ] | `Day 7` | Buffer 1 | **Review:** Preprocessing + regression & classification pipelines | [`03_machine_learning/`](./03_machine_learning/) |
+| [ ] | `Day 8` | Group 04 | Distance-based learning (KNN) & Naive Bayes | [`04_knn_naive_bayes_and_svm/`](./03_machine_learning/04_knn_naive_bayes_and_svm/) |
+| [ ] | `Day 9` | Group 04 | SVM: margins, kernels & tuning | [`04_knn_naive_bayes_and_svm/`](./03_machine_learning/04_knn_naive_bayes_and_svm/) |
+| [ ] | `Day 10` | Group 05 | Decision tree basics, splitting rules, classification & regression trees | [`05_decision_trees/`](./03_machine_learning/05_decision_trees/) |
+| [ ] | `Day 11` | Group 05 | Tree pruning & decision tree case study | [`05_decision_trees/`](./03_machine_learning/05_decision_trees/) |
+| [ ] | `Day 12` | Group 06 | Why ensembles work, Bagging, Random Forest & tuning | [`06_ensemble_learning/`](./03_machine_learning/06_ensemble_learning/) |
+| [ ] | `Day 13` | Group 06 | Boosting, AdaBoost, Gradient Boosting, XGBoost, LightGBM & CatBoost | [`06_ensemble_learning/`](./03_machine_learning/06_ensemble_learning/) |
+| [ ] | `Day 14` | Group 06 | Stacking, blending, ensemble case study & comparing supervised models | [`06_ensemble_learning/`](./03_machine_learning/06_ensemble_learning/) |
+| [ ] | `Day 15` | Group 07 | Unsupervised learning basics, distance measures, K-Means & hierarchical clustering | [`07_clustering_and_mixture_models/`](./03_machine_learning/07_clustering_and_mixture_models/) |
+| [ ] | `Day 16` | Group 07 | DBSCAN, judging cluster quality, Gaussian Mixture Models (GMM) & why reduce dimensions | [`07_clustering_and_mixture_models/`](./03_machine_learning/07_clustering_and_mixture_models/) |
 | [ ] | `Day 17` | Group 08 | Principal Component Analysis (PCA) & non-linear dimensionality reduction | [`08_dimensionality_reduction_and_anomaly_detection/`](./03_machine_learning/08_dimensionality_reduction_and_anomaly_detection/) |
-| [ ] | `Day 18` | Group 08 | Anomaly detection: distance, density & isolation-based methods | [`08_dimensionality_reduction_and_anomaly_detection/`](./03_machine_learning/08_dimensionality_reduction_and_anomaly_detection/) |
-| [ ] | `Day 19` | Group 09 | Representation learning: Matrix Factorization & Topic Modeling with LDA | [`09_representation_learning_and_explainability/`](./03_machine_learning/09_representation_learning_and_explainability/) |
-| [ ] | `Day 20` | Group 09 | Model evaluation & explainability | [`09_representation_learning_and_explainability/`](./03_machine_learning/09_representation_learning_and_explainability/) |
-| [ ] | `Day 21` | Buffer 3 | **Review & Integration:** Full sprint wrap-up, testing & portfolio polish | [`03_machine_learning/`](./03_machine_learning/) |
+| [ ] | `Day 18` | Group 08 | Anomaly detection: distance, density & isolation methods | [`08_dimensionality_reduction_and_anomaly_detection/`](./03_machine_learning/08_dimensionality_reduction_and_anomaly_detection/) |
+| [ ] | `Day 19` | Group 09 | Matrix factorization & topic modeling with LDA | [`09_representation_learning_and_explainability/`](./03_machine_learning/09_representation_learning_and_explainability/) |
+| [ ] | `Day 20` | Group 09 | Model evaluation & explaining model predictions | [`09_representation_learning_and_explainability/`](./03_machine_learning/09_representation_learning_and_explainability/) |
+| [ ] | `Day 21` | Buffer 2 | **Review:** Sprint wrap-up, final cleanup & portfolio polish | [`03_machine_learning/`](./03_machine_learning/) |
 
 ---
 
@@ -68,11 +68,11 @@ Covering **9 concept groups (42 topics)** across 2-day sprints, with 3 weekly bu
 
 Every concept group follows the same 5-step loop:
 
-- **1. Watch** — Learn the core concept, mathematical intuition, and trade-offs before writing code.
-- **2. Summarize in `notes.md`** — Capture key ideas, assumptions, formulas, and gotchas in plain language.
-- **3. Test in `explore.ipynb`** — Load a real dataset from [`data/`](./data/), inspect patterns, plot distributions, and validate baselines.
-- **4. Refactor into `clean_code.py`** — Turn working notebook experiments into clean, modular, reusable Python code.
-- **5. Daily Git Push** — Commit and push incremental progress at the end of every session.
+- **1. Learn** — Understand the core idea, the intuition behind it, and its trade-offs before writing code.
+- **2. Write `notes.md`** — Jot down the key ideas, assumptions, formulas, and common mistakes in plain language.
+- **3. Experiment in `explore.ipynb`** — Load a real dataset from [`data/`](./data/), look at the patterns, plot the data, and set a baseline.
+- **4. Clean up into `clean_code.py`** — Turn the notebook experiments that worked into tidy, reusable Python.
+- **5. Commit and push** — Save your progress at the end of every session.
 
 ---
 
@@ -84,7 +84,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 # On Windows (PowerShell): .venv\Scripts\Activate.ps1
 
-# Install core dependencies
+# Install everything the sprint needs
 pip install --upgrade pip
 pip install -r requirements.txt
 

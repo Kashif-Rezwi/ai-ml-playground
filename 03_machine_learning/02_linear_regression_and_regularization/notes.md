@@ -2,6 +2,6 @@
 
 ## Plain-English Summary
 
-## When to Use & Key Gotchas
+## When to Use It & Common Mistakes
 
-## Experiment Log (Hypothesis -> Change -> Result)
+## Experiment Log (What I Tried → What Changed → What Happened)

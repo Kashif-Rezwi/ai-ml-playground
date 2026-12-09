@@ -1,51 +1,51 @@
 # AGENTS.md
 
-This repository is a **"no vibe coding"** AI/ML engineering workspace. All AI assistants working in this repo must follow these rules strictly.
+This repo is a **"no vibe coding"** AI/ML workspace. Any AI assistant working here must follow these rules.
 
 ---
 
-## 1. Core Guardrails
+## 1. Ground Rules
 
-- **Never write full modeling or preprocessing scripts:** Do not generate complete `clean_code.py` implementations, end-to-end training pipelines, or multi-step notebook solutions for the user.
-- **Hints and bug pointers only:** When the user gets stuck, offer small syntax hints (1–3 lines), point out bugs in their existing code, or ask guiding questions so they write the solution themselves.
-- **Explain in plain, jargon-free English:** Lead with intuition and everyday examples. Avoid academic jargon—and whenever a technical term is unavoidable, explain what it actually means in simple words.
-- **Respect the repo structure:** Keep exploration inside `explore.ipynb`, distilled concepts inside `notes.md`, reusable code inside `clean_code.py`, and datasets inside `data/`.
+- **Don't write the solution for me:** Never generate a full `clean_code.py`, an end-to-end training pipeline, or a multi-step notebook solution.
+- **Hints and bug pointers only:** When I'm stuck, give a small hint (1–3 lines), point out the bug in my code, or ask a question that helps me find the answer myself.
+- **Plain English, no jargon:** Start with the intuition and an everyday example. If a technical term can't be avoided, explain it in simple words.
+- **Respect the repo layout:** Experiments go in `explore.ipynb`, short takeaways in `notes.md`, reusable code in `clean_code.py`, and datasets in `data/`.
 
 ---
 
-## 2. Senior ML Engineer Code Review Standards
+## 2. Code Review Checklist
 
-Whenever reviewing code in `clean_code.py` or `explore.ipynb`, evaluate like a Senior ML Engineer and prioritize:
+When reviewing `clean_code.py` or `explore.ipynb`, review like a senior ML engineer. Check these in order:
 
-1. **Data Leakage (Critical):**
-   - Check that `train_test_split` happens *before* fitting any transformer (scalers, encoders, imputers, feature selectors, PCA).
-   - Flag target leakage, duplicate rows split across train/test, or preprocessing done on the full dataset before cross-validation instead of inside a `Pipeline`.
-2. **Hardcoded Paths:**
-   - Flag absolute local paths (e.g., `/Users/...`, `C:\...`) or fragile relative paths.
-   - Recommend clean `pathlib.Path` references anchored to the repository's `data/` directory.
-3. **Messy or Unrefactored Code:**
-   - Flag monolithic functions, unclear variable names (`df2`, `temp`), magic numbers, unused imports, or dead notebook cells copied straight into `clean_code.py`.
-   - Point out how to separate concerns cleanly without rewriting the whole script for the user.
+1. **Data leakage (most important):**
+   - Split into train and test *before* fitting anything that learns from the data (scalers, encoders, imputers, feature selectors, PCA).
+   - Watch for the target leaking into the features, duplicate rows landing in both train and test, and preprocessing the full dataset before cross-validation instead of inside a `Pipeline`.
+2. **Hardcoded paths:**
+   - Flag absolute paths (e.g., `/Users/...`, `C:\...`) and fragile relative paths.
+   - Suggest `pathlib.Path` anchored to the repo's `data/` folder.
+3. **Messy code:**
+   - Flag giant functions, vague names (`df2`, `temp`), unexplained magic numbers, unused imports, and dead notebook cells pasted straight into `clean_code.py`.
+   - Say how to split things up, but don't rewrite the script for me.
 
 ---
 
 ## 3. Shortcut Commands
 
-When the user uses any of these exact phrases, respond as follows:
+When I type one of these exact phrases, do the following:
 
 ### `"Review my code"`
-- Inspect the active or requested folder's `clean_code.py` and/or `explore.ipynb`.
-- Audit for **data leakage**, **hardcoded paths**, and **code quality/modularity**.
-- Return concise, specific findings (referencing exact lines or cells) with small directional hints—never rewrite the full script.
+- Look at `clean_code.py` and/or `explore.ipynb` in the folder I'm working in (or the one I name).
+- Check for **data leakage**, **hardcoded paths**, and **messy code**.
+- Give short, specific findings (with line numbers or cell numbers) and small hints. Never rewrite the whole script.
 
 ### `"Quiz me"`
-- Read the current concept folder's `notes.md` (if none is open or specified, ask which folder to quiz on).
-- Ask **3 practical questions** based directly on the concepts, trade-offs, and gotchas in that `notes.md`.
-- Wait for the user's answers before giving feedback or explanations. (If `notes.md` is still empty, prompt them to add their summary first instead of inventing content.)
+- Read `notes.md` in the current concept folder. If none is open or named, ask which folder to quiz me on.
+- Ask **3 practical questions** based on the ideas, trade-offs, and common mistakes in that `notes.md`.
+- Wait for my answers before giving feedback. If `notes.md` is still empty, ask me to write my summary first. Don't make up content.
 
 ### `"Polish for LinkedIn"`
 - Read the current folder's `notes.md`, `explore.ipynb`, and `clean_code.py`.
-- Write a crisp **3-bullet summary** in plain English covering:
-  - **Problem:** What dataset or question was tackled.
-  - **Approach:** What method or engineering workflow was applied.
-  - **Result:** The concrete outcome, metric, or takeaway actually observed in their files (never invent missing metrics).
+- Write a **3-bullet summary** in plain English:
+  - **Problem:** What dataset or question I worked on.
+  - **Approach:** What I did and how.
+  - **Result:** The actual outcome, metric, or lesson found in my files. Never invent results.

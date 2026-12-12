@@ -139,6 +139,19 @@ I bundle all preparation steps and the model into one repeatable pipeline so new
 
 ## Experiment Log (What I Tried → What Changed → What Happened)
 
-*Ready for hands-on experiments in [explore.ipynb](./explore.ipynb) using `data/Titanic-Dataset.csv`.*
+*Dataset: `data/Titanic-Dataset.csv` (891 rows → 712 train / 179 test via 80/20 stratified split, `random_state=42`). Details in [explore.ipynb](./explore.ipynb).*
 
-- **Baseline check:** *(Pending — load Titanic, check shape/missing values/outliers, and build a leak-free split)*
+- **1. Majority-class baseline:**
+  - **What I tried:** Split train/test *first* so test rows stay untouched, then checked a simple "always predict `0` (did not survive)" baseline.
+  - **What changed:** Nothing engineered yet—just set the floor to beat and inspected `X_train` quality (`Age` 19.24% missing, `Cabin` 77.53% missing, `Embarked` 0.28% missing, 14 zero-fare tickets, and 91 high-fare 1st-class outliers above `65.66` that turned out to be real luxury tickets).
+  - **What happened:** **`61.66%` train accuracy** (`61.45%` on test).
+
+- **2. Engineered features + leak-free `ColumnTransformer` `Pipeline` (5-fold CV):**
+  - **What I tried:** Bundled row-level feature engineering, missing-value imputation, encoding, scaling, and `LogisticRegression` into one `Pipeline` evaluated with 5-fold `StratifiedKFold` on raw `X_train`.
+  - **What changed:** Added `age_was_missing`, `has_cabin`, `Deck`, `FamilySize`, `IsAlone`, `Title`, and `FarePerPerson`; routed fares through `SimpleImputer` → `log1p` → `RobustScaler` (keeping valid luxury outliers without letting them dominate), counts/age through `StandardScaler`, and categories through `OneHotEncoder(handle_unknown="ignore")`.
+  - **What happened:** **`82.45% ± 2.98%` CV accuracy** (`77.78%` precision, `76.95%` recall, **`0.7715` F1**)—a **`+20.79` percentage-point jump** over the baseline with zero fold leakage.
+
+- **3. Final one-time check on locked `X_test`:**
+  - **What I tried:** Fitted the winning pipeline once on all 712 `X_train` rows and predicted once on the 179 locked `X_test` rows.
+  - **What changed:** No hyperparameter or feature tweaks after seeing test results.
+  - **What happened:** **`84.36%` test accuracy** (`81.54%` precision, `76.81%` recall, **`0.7910` F1**). Landing right inside the 5-fold CV range confirmed the pipeline generalizes cleanly without data leakage.

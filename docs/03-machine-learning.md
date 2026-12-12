@@ -56,7 +56,7 @@
 * [x] Theory & notes completed
 * [x] Hands-on dataset practice
 * [x] Clean modular Python code (`01_data_preprocessing_and_feature_engineering/`)
-* [ ] Daily Git commits pushed
+* [x] Daily Git commits pushed
 
 [↑ Group Overview](#group-overview)
 

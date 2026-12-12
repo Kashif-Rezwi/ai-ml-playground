@@ -22,7 +22,7 @@
 
 | Group | Title | Folder Slug | Status | Topics |
 | :---: | :--- | :--- | :--- | :---: |
-| `01` | [Data Preprocessing & Feature Engineering](#group-01-data-preprocessing--feature-engineering) | `01_data_preprocessing_and_feature_engineering` | `Theory & Notes Completed (Ready for Hands-On Dataset Practice)` | `8` |
+| `01` | [Data Preprocessing & Feature Engineering](#group-01-data-preprocessing--feature-engineering) | `01_data_preprocessing_and_feature_engineering` | `Completed` | `8` |
 | `02` | [Linear Regression & Regularization](#group-02-linear-regression--regularization) | `02_linear_regression_and_regularization` | `Upcoming` | `4` |
 | `03` | [Logistic Regression & Classification](#group-03-logistic-regression--classification) | `03_logistic_regression_and_classification` | `Upcoming` | `3` |
 | `04` | [KNN, Naive Bayes & SVM](#group-04-knn-naive-bayes--svm) | `04_knn_naive_bayes_and_svm` | `Upcoming` | `3` |
@@ -31,7 +31,7 @@
 | `07` | [Clustering & Mixture Models](#group-07-clustering--mixture-models) | `07_clustering_and_mixture_models` | `Upcoming` | `8` |
 | `08` | [Dimensionality Reduction & Anomaly Detection](#group-08-dimensionality-reduction--anomaly-detection) | `08_dimensionality_reduction_and_anomaly_detection` | `Upcoming` | `5` |
 | `09` | [Representation Learning & Explainability](#group-09-representation-learning--explainability) | `09_representation_learning_and_explainability` | `Upcoming` | `3` |
-| | **Total** | | **1 Ready for Practice · 8 Upcoming** | **42** |
+| | **Total** | | **1 Completed · 8 Upcoming** | **42** |
 
 ---
 
@@ -40,23 +40,23 @@
 ### Group 01: Data Preprocessing & Feature Engineering
 
 * **Folder Slug:** `01_data_preprocessing_and_feature_engineering`
-* **Status:** `Theory & Notes Completed (Ready for Hands-On Dataset Practice)`
+* **Status:** `Completed`
 
 **Topics:**
-* [ ] Introduction to Machine Learning & Understanding Supervised Learning
-* [ ] Data Understanding & Exploration
-* [ ] Handling Missing Values
-* [ ] Outlier Detection & Treatment
-* [ ] Encoding Categorical Variables
-* [ ] Feature Scaling Techniques
-* [ ] Feature Engineering Strategies
-* [ ] Data Splitting Techniques
+* [x] Introduction to Machine Learning & Understanding Supervised Learning
+* [x] Data Understanding & Exploration
+* [x] Handling Missing Values
+* [x] Outlier Detection & Treatment
+* [x] Encoding Categorical Variables
+* [x] Feature Scaling Techniques
+* [x] Feature Engineering Strategies
+* [x] Data Splitting Techniques
 
 **Group Deliverables:**
 * [x] Theory & notes completed
-* [ ] Hands-on dataset practice
-* [ ] Clean modular Python code (`01_data_preprocessing_and_feature_engineering/`)
-* [ ] Daily Git commits pushed
+* [x] Hands-on dataset practice
+* [x] Clean modular Python code (`01_data_preprocessing_and_feature_engineering/`)
+* [x] Daily Git commits pushed
 
 [↑ Group Overview](#group-overview)
 

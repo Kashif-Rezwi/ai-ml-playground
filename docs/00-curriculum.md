@@ -24,7 +24,7 @@
 ## Active Module: [03. Machine Learning](./03-machine-learning.md)
 
 * **Current Focus:** Classical supervised and unsupervised machine learning (21-Day Sprint — 9 Groups, 42 Topics)
-* **Next Action:** Hands-on dataset practice and modular Python code for Group 01 (`01_data_preprocessing_and_feature_engineering`)
+* **Next Action:** Group 02 — Linear Regression & Regularization (`02_linear_regression_and_regularization`)
 
 ---
 

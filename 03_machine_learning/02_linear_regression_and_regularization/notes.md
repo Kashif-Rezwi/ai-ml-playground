@@ -2,6 +2,204 @@
 
 ## Plain-English Summary
 
+> **One example, one workflow:** These four invented training rows explain the maths; they are too few for reliable model evaluation.
+
+### Sample Dataset: Predict Salary from Experience
+
+Each row represents one worker. Experience is the input (`x`); salary is the target (`y`), measured in thousands of currency units.
+
+| Worker | Experience `x` (years) | Actual salary `y` (thousands) |
+| :---: | :---: | :---: |
+| A | 1 | 30 |
+| B | 2 | 40 |
+| C | 3 | 50 |
+| D | 4 | 60 |
+
+### 1. Frame the Problem & Fit a Line
+
+I predict a numerical target (`y`, salary) using input features (`X`, experience). For one feature, `prediction = intercept + slope × experience`. The intercept is the prediction at zero; the slope is the predicted change for one extra year. With several features, I add one weighted term for each. A coefficient describes an association with other inputs held fixed, not proof of causation.
+
+**Ordinary least squares (OLS)** chooses coefficients that minimize training squared errors. First, find the training averages:
+
+```text
+Average experience = (1 + 2 + 3 + 4) / 4 = 2.5 years
+Average salary     = (30 + 40 + 50 + 60) / 4 = 45 thousand
+```
+
+A **deviation** here is a value minus its column's average. To find the slope, multiply each experience deviation by its matching salary deviation. Also square each experience deviation:
+
+| Worker | Experience deviation | Salary deviation | Product | Experience deviation squared |
+| :---: | ---: | ---: | ---: | ---: |
+| A | −1.5 | −15 | 22.5 | 2.25 |
+| B | −0.5 | −5 | 2.5 | 0.25 |
+| C | 0.5 | 5 | 2.5 | 0.25 |
+| D | 1.5 | 15 | 22.5 | 2.25 |
+| **Total** | | | **50** | **5** |
+
+Divide the product total by the squared-deviation total. Then use the averages to find the intercept:
+
+```text
+Slope     = 50 / 5 = 10
+Intercept = average salary − slope × average experience
+          = 45 − 10 × 2.5 = 20
+Fitted line: predicted salary = 20 + 10x
+```
+
+For worker C, the fitted line predicts `20 + 10 × 3 = 50`. All four illustrative salaries fit exactly; real data rarely does. An OLS line with an intercept passes through the training means.
+
+### Residuals, SSE, and MSE
+
+A **residual** is actual salary minus predicted salary. Let’s compare the data with a different candidate line, `10 + 5x`:
+
+| Worker | Actual | Calculation | Predicted | Residual | Squared residual |
+| :---: | ---: | :--- | ---: | ---: | ---: |
+| A | 30 | 10 + 5 × 1 | 15 | 30 − 15 = 15 | 225 |
+| B | 40 | 10 + 5 × 2 | 20 | 40 − 20 = 20 | 400 |
+| C | 50 | 10 + 5 × 3 | 25 | 50 − 25 = 25 | 625 |
+| D | 60 | 10 + 5 × 4 | 30 | 60 − 30 = 30 | 900 |
+
+**SSE** is the sum of squared residuals; **MSE** is their average:
+
+```text
+SSE = 225 + 400 + 625 + 900 = 2,150
+MSE = 2,150 / 4 workers       = 537.5
+```
+
+Squaring prevents positive and negative residuals from cancelling and gives larger misses more influence. On the same rows, SSE and MSE select the same OLS fit.
+
+### 2. Optimization: How the Line Improves
+
+I can solve OLS directly or use **gradient descent**: predict, calculate cost and gradients, update the coefficients, and repeat. The gradient describes how the cost changes with each coefficient; updates move in the opposite direction. The learning rate controls the step size, not the penalty strength.
+
+**One full-batch update.** Start with intercept 10 and slope 5. For this gradient calculation, use **prediction minus actual**, the opposite sign to the residuals above:
+
+```text
+Prediction − actual errors: −15, −20, −25, −30
+
+Intercept gradient = 2 × (−15 − 20 − 25 − 30) / 4
+                   = −45
+
+Slope gradient = 2 × [(−15 × 1) + (−20 × 2)
+                   + (−25 × 3) + (−30 × 4)] / 4
+               = −125
+```
+
+With learning rate 0.01, calculate both updates from the **old** coefficients:
+
+```text
+New intercept = 10 − 0.01 × (−45)  = 10.45
+New slope     =  5 − 0.01 × (−125) = 6.25
+```
+
+The updated line predicts worker A's salary as:
+
+```text
+10.45 + 6.25 × 1 = 16.70
+```
+
+This is closer to the actual salary of 30, but it is only one step—not the final fit.
+- A small learning rate can be slow; a large one can overshoot or diverge. Squared-error cost for linear regression is convex, but redundant features can prevent unique coefficients.
+- **Epoch:** One pass over training rows. Full batch uses all rows per update; SGD uses one; mini-batch uses a small group. A converged optimizer finds the best fit available in the chosen model; a straight line can still miss a curve.
+
+### 3. Evaluate Predictions on Unseen Data
+
+I reserve the final test set, compare choices on the same validation rows (or cross-validation folds), and select a metric that reflects the cost of mistakes. I fit preprocessing only on each training fold.
+
+Use this **separate invented evaluation example** to understand the metrics. These predictions were not produced by the four-worker training line above.
+
+| Actual | Predicted | Residual | Absolute error | Squared error |
+| ---: | ---: | ---: | ---: | ---: |
+| 100 | 110 | −10 | 10 | 100 |
+| 120 | 115 | +5 | 5 | 25 |
+| 140 | 150 | −10 | 10 | 100 |
+
+**MAE** is the average absolute miss, in target units:
+
+```text
+MAE = (10 + 5 + 10) / 3 ≈ 8.33
+```
+
+**RMSE** squares the errors, averages them, then takes the square root:
+
+```text
+RMSE = sqrt((100 + 25 + 100) / 3)
+     = sqrt(75) ≈ 8.66
+```
+
+RMSE gives larger misses more influence; it is not the ordinary average miss.
+
+**R²** compares the model's squared error with a reference that predicts the evaluation targets' average for every row:
+
+```text
+Evaluation mean = (100 + 120 + 140) / 3 = 120
+Reference SSE   = (100 − 120)² + (120 − 120)² + (140 − 120)²
+                = 400 + 0 + 400 = 800
+Model SSE       = 100 + 25 + 100 = 225
+R²              = 1 − 225 / 800 = 0.71875
+```
+
+On these rows, the model reduces squared error by about 71.9% compared with that reference. This is not percentage accuracy. A practical constant baseline learns its value from training data.
+- **Adjusted R²:** Accounts for predictor count in same-data OLS comparisons; extra features can lower it. Use validation for unseen-data performance. R² is undefined by its usual formula when evaluated targets are constant.
+
+### 4. Diagnose Fit & Inspect Residuals
+
+- **Underfitting:** High training and validation error can indicate a model misses a pattern. **Possible overfitting:** Low training error but much higher validation error. **Good fit:** Both are reasonably low relative to a baseline and the task.
+- **Bias:** Systematic missed pattern, like a straight line missing a curve. **Variance:** Sensitivity of predictions to different training samples; one train-validation gap is not a direct variance measurement.
+- Residual plots can reveal curves, changing spread, or unusual points. Investigate outliers before treatment and be cautious beyond the training input range. Correlated features can make individual weights unstable even when predictions are similar; experience in years and months is an exact duplicate of information.
+
+### 5. Regularization: Balance Fit & Weight Size
+
+During training, regularization adds a weight penalty to the prediction-error objective. It may improve validation performance despite slightly worse training fit; too much can underfit. The intercept is generally not penalized.
+
+- **Ridge (L2):** Penalizes squared weights; shrinks them, usually without setting them exactly to zero. It can help with related inputs.
+- **Lasso (L1):** Penalizes absolute weights; can set some to zero. A zero is a choice by that fitted model, not proof a feature is irrelevant or causal.
+- **Elastic Net:** Mixes L1 and L2; may set some weights to zero while retaining related features. `alpha` controls penalty strength; `l1_ratio` controls the mix. The same numeric alpha is not directly comparable across all implementations.
+- **Penalty illustration:** Suppose one weight is −3. Using an illustrative L1 strength of 1 and an L2 multiplier of 0.5:
+
+```text
+L1 penalty = 1 × |−3|       = 3
+L2 penalty = 0.5 × (−3)²   = 4.5
+```
+
+The optimizer compares **error plus penalty**; it does not add a penalty to a predicted salary. These strengths are illustrative; actual settings depend on the implementation.
+- **Polynomial features:** Add powers such as `x²` so predictions can follow a curve. More flexibility can overfit; choose degree on validation.
+
+---
+
 ## When to Use It & Common Mistakes
 
+### Quick Rules of Thumb
+
+- Start with a training-mean baseline and OLS; compare Ridge, Lasso, and Elastic Net using the same validation folds and the metric that fits the goal.
+- Try MAE for average miss size; RMSE gives large errors more weight. Inspect residuals and compare train versus validation before claiming overfitting.
+- Scale regularized inputs inside the pipeline, fit the scaler only on each fold's training rows, and reuse it on that fold's validation rows.
+- Use Ridge as a candidate for related predictors, Lasso for a shorter model, and Elastic Net for a mix; validate rather than assuming a winner.
+
+### Common Mistakes
+
+1. Fitting a scaler, feature selection, or polynomial preprocessing on all rows before splitting or cross-validation.
+2. Choosing settings on the final test set or comparing models on different held-out rows.
+3. Treating R² as percentage accuracy, or MAE and RMSE as competing measures of the same average miss.
+4. Assuming a coefficient proves causation, or that a zero Lasso weight proves a feature is never useful.
+5. Assuming a perfect training fit guarantees performance on new data; a converged optimizer cannot fix an unsuitable model shape.
+6. Treating scaling as a cure for exact duplicate features, or deleting a flagged outlier without investigating it.
+
+---
+
 ## Experiment Log (What I Tried → What Changed → What Happened)
+
+*Practice pending. Record the dataset, split, validation setup, metric, and actual results here after running each experiment. Do not use the final test set to select a model.*
+
+- **1. Baseline and OLS:** What I tried → What changed → What happened: _to be completed_.
+- **2. Gradient descent / polynomial comparison:** What I tried → What changed → What happened: _to be completed_.
+- **3. Ridge, Lasso, and Elastic Net:** What I tried → What changed → What happened: _to be completed_.
+- **4. Final held-out check:** What I tried → What changed → What happened: _to be completed_.
+
+## Practice Session Plan
+
+1. Pick a real, locally stored regression dataset with a clearly documented numerical target and inputs available at prediction time. Inspect its source and units; the only dataset currently in `data/` is Titanic, so a suitable regression dataset still needs to be selected.
+2. Split off a final test set first. Explore development rows; establish a training-mean baseline and an OLS model with appropriate preprocessing in a pipeline. Compare using cross-validation and MAE/RMSE.
+3. Practice one gradient update using the four-worker example, then explore the effect of learning rate. Compare the fitted line with a direct OLS fit; record observations, not assumed outcomes.
+4. Add a polynomial candidate and compare it with the straight line using the same folds. Inspect residuals and training/validation errors; learn all preprocessing inside each fold.
+5. Compare scaled Ridge, Lasso, and Elastic Net across sensible validation settings. Inspect coefficients and note how correlated inputs affect interpretation.
+6. Choose the workflow from validation, refit on development data, check the final test once, and record real results. Only then move reusable work into `clean_code.py` and commit your own work.

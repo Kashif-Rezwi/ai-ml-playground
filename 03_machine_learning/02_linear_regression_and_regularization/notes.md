@@ -188,8 +188,9 @@ The optimizer compares **error plus penalty**; it does not add a penalty to a pr
 
 ## Experiment Log (What I Tried → What Changed → What Happened)
 
-*Practice pending. Record the dataset, split, validation setup, metric, and actual results here after running each experiment. Do not use the final test set to select a model.*
+*Record the dataset, split, validation setup, metric, and actual results here after running each experiment. Do not use the final test set to select a model.*
 
+- **0. Dataset, quality checks & 80/20 split (`explore.ipynb`):** Loaded `sklearn.datasets.load_diabetes(as_frame=True, scaled=False)` (`442` rows, `10` `float64` features `age`, `sex`, `bmi`, `bp`, `s1`–`s6`, and `target`). Verified `0` missing values and `0` exact duplicate rows, inspected unique counts and summary stats, then split 80/20 (`test_size=0.20, random_state=42`) into `353` development rows (`X_train`, `y_train`) and `89` held-out test rows (`X_test`, `y_test`), combining `X_train` + `y_train` into `train_df` for leak-free EDA.
 - **1. Baseline and OLS:** What I tried → What changed → What happened: _to be completed_.
 - **2. Gradient descent / polynomial comparison:** What I tried → What changed → What happened: _to be completed_.
 - **3. Ridge, Lasso, and Elastic Net:** What I tried → What changed → What happened: _to be completed_.
@@ -197,9 +198,9 @@ The optimizer compares **error plus penalty**; it does not add a penalty to a pr
 
 ## Practice Session Plan
 
-1. Pick a real, locally stored regression dataset with a clearly documented numerical target and inputs available at prediction time. Inspect its source and units; the only dataset currently in `data/` is Titanic, so a suitable regression dataset still needs to be selected.
-2. Split off a final test set first. Explore development rows; establish a training-mean baseline and an OLS model with appropriate preprocessing in a pipeline. Compare using cross-validation and MAE/RMSE.
-3. Practice one gradient update using the four-worker example, then explore the effect of learning rate. Compare the fitted line with a direct OLS fit; record observations, not assumed outcomes.
+1. **[Done]** Selected `sklearn.datasets.load_diabetes(as_frame=True, scaled=False)` (442 rows, 10 numerical features, 1 numerical target) and inspected columns, shape, and data types.
+2. **[Done]** Ran data quality checks (0 missing values, 0 exact duplicates, unique counts, summary stats) and split 80/20 (`random_state=42`) into 353 development rows and 89 held-out test rows before any EDA or preprocessing.
+3. **[Next]** Explore development rows (`train_df`) with EDA, then establish a training-mean baseline and a simple/multiple OLS model with preprocessing in a pipeline, comparing via cross-validation (MAE, RMSE, R²).
 4. Add a polynomial candidate and compare it with the straight line using the same folds. Inspect residuals and training/validation errors; learn all preprocessing inside each fold.
 5. Compare scaled Ridge, Lasso, and Elastic Net across sensible validation settings. Inspect coefficients and note how correlated inputs affect interpretation.
 6. Choose the workflow from validation, refit on development data, check the final test once, and record real results. Only then move reusable work into `clean_code.py` and commit your own work.

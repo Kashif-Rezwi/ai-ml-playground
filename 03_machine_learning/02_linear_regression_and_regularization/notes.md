@@ -210,7 +210,13 @@ The optimizer compares **error plus penalty**; it does not add a penalty to a pr
     - Degree `3`: Train RMSE `62.036` | CV MAE `52.145` | CV RMSE `62.861` | CV R² `0.327`
     - Degree `10`: Train RMSE `61.545` | CV MAE `55.157` | CV RMSE `76.526` | CV R² `-0.047` (overfitting: training error decreases slightly while CV error spikes and CV R² drops below 0).
     - Plotted fitted curves for degrees 1, 2, 3, and 10 over `train` data.
-- **3. Ridge, Lasso, and Elastic Net:** What I tried → What changed → What happened: _to be completed_.
+- **3. Ridge, Lasso, and Elastic Net (`GridSearchCV`, 5-fold CV inside `Pipeline`):**
+  - Grid: `alphas = [0.01, 0.1, 1.0, 10.0]`, `l1_ratios = [0.1, 0.5, 0.9]` with `StandardScaler` inside each fold.
+  - `OLS`: CV RMSE `55.3946` | CV MAE `45.0482` | CV R² `0.4804` (`0` zero coefs)
+  - `Ridge` (`alpha=1.0`): CV RMSE `55.3742` | CV MAE `44.9989` | CV R² `0.4808` (`0` zero coefs)
+  - `Lasso` (`alpha=0.1`): CV RMSE `55.3540` | CV MAE `44.9556` | CV R² `0.4812` (`0` zero coefs — best CV score in this grid)
+  - `ElasticNet` (`alpha=0.01, l1_ratio=0.5`): CV RMSE `55.3763` | CV MAE `44.9909` | CV R² `0.4808` (`0` zero coefs)
+  - **Coefficient shrinkage:** Correlated cholesterol weights shrank substantially (`s1`: `-44.45` OLS → `-34.67` Ridge / `-29.36` Lasso / `-29.32` ElasticNet; `s2`: `24.64` → `17.05` / `13.28` / `12.94`; `s3`: `7.68` → `3.37` / `0.55` / `0.99`), while `bmi` (`25.61`–`25.82`) and `s5` (`29.31`–`35.16`) remained strong. Plotted CV RMSE across `alphas`.
 - **4. Final held-out check:** What I tried → What changed → What happened: _to be completed_.
 
 ## Practice Session Plan
@@ -221,5 +227,5 @@ The optimizer compares **error plus penalty**; it does not add a penalty to a pr
 4. **[Done]** Established the 5-fold CV training-mean baseline (`DummyRegressor`: MAE `66.87`, RMSE `78.13`, R² `-0.0273`) and `benchmarks_df` comparison table.
 5. **[Done]** Completed simple LR (`bmi` only), multiple LR (all features + VIF), batch gradient descent + `SGDRegressor` (`bmi`), and the unified train-vs-5-fold-CV leaderboard + residual diagnostics (Step 10).
 6. **[Done]** Ran polynomial feature experiments (`bmi` degrees 1, 2, 3, 10) inside a 5-fold CV `Pipeline` (Step 11): degree `1` performed best on CV (`RMSE 62.500`, `R² 0.335`), while degree `10` overfit (`CV RMSE 76.526`, `CV R² -0.047`).
-7. **[Next]** Compare scaled Ridge, Lasso, and Elastic Net across sensible validation settings (`GridSearchCV`, Step 12). Inspect coefficients and note how correlated inputs affect interpretation.
-8. Choose the workflow from validation, refit on development data, check the final test once, and record real results. Only then move reusable work into `clean_code.py` and commit your own work.
+7. **[Done]** Compared scaled OLS, Ridge, Lasso, and Elastic Net via 5-fold `GridSearchCV` (Step 12): `Lasso (alpha=0.1)` achieved the lowest CV RMSE (`55.3540`, R² `0.4812`) and regularized models shrank the collinear `s1`–`s3` weights.
+8. **[Next]** Build the final comparison table, select the best model from CV, refit on all development data (`X_train`, `y_train`), evaluate once on the held-out test set (`X_test`, `y_test`) (Step 13), then move reusable code into `clean_code.py` and update docs (Step 14).

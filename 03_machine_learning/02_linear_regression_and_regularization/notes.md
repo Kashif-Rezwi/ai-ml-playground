@@ -204,7 +204,12 @@ The optimizer compares **error plus penalty**; it does not add a penalty to a pr
     - Plotted residuals vs. predicted and residual distribution for `OLS (all features)`.
 - **2. Gradient descent / polynomial comparison:**
   - **Batch gradient descent & `SGDRegressor` (`bmi` scaled on `X_train`):** Tested batch GD for `250` iterations across `lr` in `{0.005, 0.05, 0.3, 0.95}` against the scaled OLS target (`MSE = 3854.11`, `w = 47.14`, `b = 153.74`). `w` converged to `47.14` for `lr >= 0.05`, while `b` moved slowly (`1.08` → `113.85`) due to an extra `/ n` in `db = (2.0 / n) * np.mean(err)`. Also compared `SGDRegressor(learning_rate="constant", eta0=0.05, max_iter=1000, random_state=42)` (`MSE = 4201.56`, `w = 65.78`, `b = 153.42`) and plotted the fitted lines against OLS.
-  - **Polynomial comparison:** _to be completed_.
+  - **Polynomial comparison (`bmi` degrees 1, 2, 3, 10, 5-fold CV inside `Pipeline`):**
+    - Degree `1`: Train RMSE `62.082` | CV MAE `51.888` | CV RMSE `62.500` | CV R² `0.335`
+    - Degree `2`: Train RMSE `62.043` | CV MAE `52.036` | CV RMSE `62.726` | CV R² `0.330`
+    - Degree `3`: Train RMSE `62.036` | CV MAE `52.145` | CV RMSE `62.861` | CV R² `0.327`
+    - Degree `10`: Train RMSE `61.545` | CV MAE `55.157` | CV RMSE `76.526` | CV R² `-0.047` (overfitting: training error decreases slightly while CV error spikes and CV R² drops below 0).
+    - Plotted fitted curves for degrees 1, 2, 3, and 10 over `train` data.
 - **3. Ridge, Lasso, and Elastic Net:** What I tried → What changed → What happened: _to be completed_.
 - **4. Final held-out check:** What I tried → What changed → What happened: _to be completed_.
 
@@ -215,6 +220,6 @@ The optimizer compares **error plus penalty**; it does not add a penalty to a pr
 3. **[Done]** Explored `train_df` with EDA (scatter, histograms, box plots, correlation heatmap, `s1`–`s4` pairplot) and built a leak-free `ColumnTransformer` preprocessing `Pipeline`.
 4. **[Done]** Established the 5-fold CV training-mean baseline (`DummyRegressor`: MAE `66.87`, RMSE `78.13`, R² `-0.0273`) and `benchmarks_df` comparison table.
 5. **[Done]** Completed simple LR (`bmi` only), multiple LR (all features + VIF), batch gradient descent + `SGDRegressor` (`bmi`), and the unified train-vs-5-fold-CV leaderboard + residual diagnostics (Step 10).
-6. **[Next]** Run polynomial feature experiments (`bmi` degrees 1, 2, 3, 10) inside a CV pipeline (Step 11).
-7. Compare scaled Ridge, Lasso, and Elastic Net across sensible validation settings (`GridSearchCV`, Step 12). Inspect coefficients and note how correlated inputs affect interpretation.
+6. **[Done]** Ran polynomial feature experiments (`bmi` degrees 1, 2, 3, 10) inside a 5-fold CV `Pipeline` (Step 11): degree `1` performed best on CV (`RMSE 62.500`, `R² 0.335`), while degree `10` overfit (`CV RMSE 76.526`, `CV R² -0.047`).
+7. **[Next]** Compare scaled Ridge, Lasso, and Elastic Net across sensible validation settings (`GridSearchCV`, Step 12). Inspect coefficients and note how correlated inputs affect interpretation.
 8. Choose the workflow from validation, refit on development data, check the final test once, and record real results. Only then move reusable work into `clean_code.py` and commit your own work.

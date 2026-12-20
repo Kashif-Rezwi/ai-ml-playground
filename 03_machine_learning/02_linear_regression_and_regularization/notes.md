@@ -194,7 +194,8 @@ The optimizer compares **error plus penalty**; it does not add a penalty to a pr
 - **0b. EDA & preprocessing pipeline (`explore.ipynb`):** On `train_df` only, plotted `bmi` vs. `target` (Pearson `r = 0.605`), histograms, box plots, correlation heatmap (top correlations with `target`: `bmi` `0.605`, `s5` `0.552`, `bp` `0.445`, `s4` `0.425`, `s6` `0.390`, and `s3` `-0.384`), and a pairplot of `s1`–`s4` vs. `target` for cholesterol multicollinearity. Built a `ColumnTransformer` (`num`: median `SimpleImputer` + `StandardScaler`; `cat` `["sex"]`: `OneHotEncoder(drop="if_binary", handle_unknown="ignore")`) inside a `Pipeline` so preprocessing fits only inside each training fold.
 - **1. Baseline and OLS:**
   - **Mean baseline (`DummyRegressor(strategy="mean")`, 5-fold `KFold(n_splits=5, shuffle=True, random_state=42)`):** Validation MAE = `66.87 ± 5.63`, RMSE = `78.13 ± 5.64`, R² = `-0.0273 ± 0.0244`. Stored in `benchmarks_df` as the reference to beat.
-  - **Simple & multiple OLS:** _to be completed_.
+  - **Simple OLS (`LinearRegression` on `bmi` only):** Fitted equation `target = -131.87 + (10.76 * bmi)` on dev data. 5-fold CV improved substantially over the baseline: MAE = `51.89 ± 1.69`, RMSE = `62.50 ± 1.70`, R² = `0.3355 ± 0.0751`. Plotted the fitted line and residuals vs. predicted.
+  - **Multiple OLS:** _to be completed_.
 - **2. Gradient descent / polynomial comparison:** What I tried → What changed → What happened: _to be completed_.
 - **3. Ridge, Lasso, and Elastic Net:** What I tried → What changed → What happened: _to be completed_.
 - **4. Final held-out check:** What I tried → What changed → What happened: _to be completed_.
@@ -205,6 +206,6 @@ The optimizer compares **error plus penalty**; it does not add a penalty to a pr
 2. **[Done]** Ran data quality checks (0 missing values, 0 exact duplicates, unique counts, summary stats) and split 80/20 (`random_state=42`) into 353 development rows and 89 held-out test rows before any EDA or preprocessing.
 3. **[Done]** Explored `train_df` with EDA (scatter, histograms, box plots, correlation heatmap, `s1`–`s4` pairplot) and built a leak-free `ColumnTransformer` preprocessing `Pipeline`.
 4. **[Done]** Established the 5-fold CV training-mean baseline (`DummyRegressor`: MAE `66.87`, RMSE `78.13`, R² `-0.0273`) and `benchmarks_df` comparison table.
-5. **[Next]** Train simple linear regression (`bmi`) and multiple linear regression (all features) on the same CV folds, then run gradient descent and polynomial feature experiments.
+5. **[In Progress]** Trained simple linear regression (`bmi` only: MAE `51.89`, RMSE `62.50`, R² `0.3355`) and plotted fitted line + residuals; **[Next]** train multiple linear regression (all features) on the same CV folds, then run gradient descent and polynomial feature experiments.
 6. Compare scaled Ridge, Lasso, and Elastic Net across sensible validation settings. Inspect coefficients and note how correlated inputs affect interpretation.
 7. Choose the workflow from validation, refit on development data, check the final test once, and record real results. Only then move reusable work into `clean_code.py` and commit your own work.

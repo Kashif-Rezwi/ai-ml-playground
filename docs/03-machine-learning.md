@@ -68,14 +68,14 @@
 * **Status:** `In Progress`
 
 **Topics:**
-* [ ] Linear Regression Basics & Multivariate Regression
-* [ ] Optimization in Regression
-* [ ] Regression Evaluation Metrics & Regression Case Study
-* [ ] Ridge Regression, Lasso Regression, Elastic Net & Use Cases
+* [x] Linear Regression Basics & Multivariate Regression
+* [x] Optimization in Regression
+* [x] Regression Evaluation Metrics & Regression Case Study
+* [x] Ridge Regression, Lasso Regression, Elastic Net & Use Cases
 
 **Group Deliverables:**
 * [x] Theory & notes
-* [ ] Hands-on dataset practice
+* [x] Hands-on dataset practice
 * [ ] Clean modular Python code (`02_linear_regression_and_regularization/`)
 * [ ] Daily Git commits pushed
 

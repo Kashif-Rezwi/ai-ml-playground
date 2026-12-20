@@ -217,7 +217,13 @@ The optimizer compares **error plus penalty**; it does not add a penalty to a pr
   - `Lasso` (`alpha=0.1`): CV RMSE `55.3540` | CV MAE `44.9556` | CV R² `0.4812` (`0` zero coefs — best CV score in this grid)
   - `ElasticNet` (`alpha=0.01, l1_ratio=0.5`): CV RMSE `55.3763` | CV MAE `44.9909` | CV R² `0.4808` (`0` zero coefs)
   - **Coefficient shrinkage:** Correlated cholesterol weights shrank substantially (`s1`: `-44.45` OLS → `-34.67` Ridge / `-29.36` Lasso / `-29.32` ElasticNet; `s2`: `24.64` → `17.05` / `13.28` / `12.94`; `s3`: `7.68` → `3.37` / `0.55` / `0.99`), while `bmi` (`25.61`–`25.82`) and `s5` (`29.31`–`35.16`) remained strong. Plotted CV RMSE across `alphas`.
-- **4. Final held-out check:** What I tried → What changed → What happened: _to be completed_.
+- **4. Final held-out check (Step 13, `explore.ipynb`):**
+  - Built the 7-model 5-fold CV comparison table (`Mean baseline`, `Simple LR`, `Multiple LR`, `Polynomial`, `Ridge`, `Lasso`, `Elastic Net`) and selected `Lasso` (`alpha=0.1`) by lowest Validation RMSE (`55.354`, Validation MAE `44.956`, Validation R² `0.481`, Train RMSE `53.383`).
+  - Refit the selected `Lasso` pipeline once on all `353` development rows (`X_train`, `y_train`) and evaluated once on the `89` untouched test rows (`X_test`, `y_test`):
+    - **Test MAE:** `42.805`
+    - **Test MSE:** `2884.624`
+    - **Test RMSE:** `53.709`
+    - **Test R²:** `0.4555`
 
 ## Practice Session Plan
 
@@ -228,4 +234,4 @@ The optimizer compares **error plus penalty**; it does not add a penalty to a pr
 5. **[Done]** Completed simple LR (`bmi` only), multiple LR (all features + VIF), batch gradient descent + `SGDRegressor` (`bmi`), and the unified train-vs-5-fold-CV leaderboard + residual diagnostics (Step 10).
 6. **[Done]** Ran polynomial feature experiments (`bmi` degrees 1, 2, 3, 10) inside a 5-fold CV `Pipeline` (Step 11): degree `1` performed best on CV (`RMSE 62.500`, `R² 0.335`), while degree `10` overfit (`CV RMSE 76.526`, `CV R² -0.047`).
 7. **[Done]** Compared scaled OLS, Ridge, Lasso, and Elastic Net via 5-fold `GridSearchCV` (Step 12): `Lasso (alpha=0.1)` achieved the lowest CV RMSE (`55.3540`, R² `0.4812`) and regularized models shrank the collinear `s1`–`s3` weights.
-8. **[Next]** Build the final comparison table, select the best model from CV, refit on all development data (`X_train`, `y_train`), evaluate once on the held-out test set (`X_test`, `y_test`) (Step 13), then move reusable code into `clean_code.py` and update docs (Step 14).
+8. **[In Progress]** Selected `Lasso` (`alpha=0.1`) from the 7-model 5-fold CV table, refit on all development data, and evaluated once on `X_test` (`Test MAE 42.805`, `Test RMSE 53.709`, `Test R² 0.4555`, Step 13); **[Next]** move reusable workflow into `clean_code.py` and finalize docs/commit (Step 14).

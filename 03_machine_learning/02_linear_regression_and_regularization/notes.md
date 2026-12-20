@@ -196,7 +196,9 @@ The optimizer compares **error plus penalty**; it does not add a penalty to a pr
   - **Mean baseline (`DummyRegressor(strategy="mean")`, 5-fold `KFold(n_splits=5, shuffle=True, random_state=42)`):** Validation MAE = `66.87 ± 5.63`, RMSE = `78.13 ± 5.64`, R² = `-0.0273 ± 0.0244`. Stored in `benchmarks_df` as the reference to beat.
   - **Simple OLS (`LinearRegression` on `bmi` only):** Fitted equation `target = -131.87 + (10.76 * bmi)` on dev data. 5-fold CV improved substantially over the baseline: MAE = `51.89 ± 1.69`, RMSE = `62.50 ± 1.70`, R² = `0.3355 ± 0.0751`. Plotted the fitted line and residuals vs. predicted.
   - **Multiple OLS (`LinearRegression` on all 10 features):** Intercept `-341.38`. 5-fold CV improved again over `bmi`-only: MAE = `45.05 ± 1.77`, RMSE = `55.39 ± 2.36`, R² = `0.4804 ± 0.0409`. Standardized (1 SD) coefficients showed largest magnitudes on `s1` (`-44.45`), `s5` (`+35.16`), `bmi` (`+25.61`), and `s2` (`+24.64`), with `s1` flipping sign from its positive marginal correlation (`+0.200`). VIF on `X_train` confirmed severe multicollinearity (`VIF > 10`) among `s1` (`55.25`), `s2` (`35.76`), `s3` (`14.29`), and `s5` (`10.07`), plus `s4` (`9.33`), while `bmi`, `s6`, `bp`, `sex`, and `age` were all `< 1.6`.
-- **2. Gradient descent / polynomial comparison:** What I tried → What changed → What happened: _to be completed_.
+- **2. Gradient descent / polynomial comparison:**
+  - **Batch gradient descent (`bmi` scaled on `X_train`, `300` iterations):** Tested learning rates `0.005`, `0.05`, `0.3`, and `0.95` against the scaled OLS target (`MSE = 3854.11`, `w = 47.14`, `b = 153.74`). `w` converged to `47.14` for `lr >= 0.05`, while `b` moved slowly (`1.08` → `113.85`) due to an extra `/ n` in `db = (2.0 / n) * np.mean(err)`.
+  - **Polynomial comparison:** _to be completed_.
 - **3. Ridge, Lasso, and Elastic Net:** What I tried → What changed → What happened: _to be completed_.
 - **4. Final held-out check:** What I tried → What changed → What happened: _to be completed_.
 
@@ -206,6 +208,6 @@ The optimizer compares **error plus penalty**; it does not add a penalty to a pr
 2. **[Done]** Ran data quality checks (0 missing values, 0 exact duplicates, unique counts, summary stats) and split 80/20 (`random_state=42`) into 353 development rows and 89 held-out test rows before any EDA or preprocessing.
 3. **[Done]** Explored `train_df` with EDA (scatter, histograms, box plots, correlation heatmap, `s1`–`s4` pairplot) and built a leak-free `ColumnTransformer` preprocessing `Pipeline`.
 4. **[Done]** Established the 5-fold CV training-mean baseline (`DummyRegressor`: MAE `66.87`, RMSE `78.13`, R² `-0.0273`) and `benchmarks_df` comparison table.
-5. **[In Progress]** Trained simple LR (`bmi` only: MAE `51.89`, RMSE `62.50`, R² `0.3355`) and multiple LR (all features: MAE `45.05`, RMSE `55.39`, R² `0.4804`, with VIF confirming multicollinearity in `s1`–`s5`); **[Next]** practice gradient descent (`bmi`), then run model evaluation/residual diagnostics and polynomial feature experiments.
+5. **[In Progress]** Completed simple LR (`bmi` only), multiple LR (all features + VIF), and batch gradient descent (`bmi` across learning rates `0.005`–`0.95` vs. OLS); **[Next]** evaluate models on train vs. validation + residual diagnostics (Step 10) and run polynomial feature experiments (Step 11).
 6. Compare scaled Ridge, Lasso, and Elastic Net across sensible validation settings. Inspect coefficients and note how correlated inputs affect interpretation.
 7. Choose the workflow from validation, refit on development data, check the final test once, and record real results. Only then move reusable work into `clean_code.py` and commit your own work.

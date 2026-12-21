@@ -42,8 +42,8 @@ Nine topic groups (42 topics) over 21 days. Each group gets 2 days, except the h
 | :---: | :---: | :--- | :--- | :--- |
 | [x] | `Day 1` | Group 01 | Intro to ML, exploring data, missing values & outliers | [`01_data_preprocessing_and_feature_engineering/`](./03_machine_learning/01_data_preprocessing_and_feature_engineering/) |
 | [x] | `Day 2` | Group 01 | Encoding categories, feature scaling, feature engineering & data splitting | [`01_data_preprocessing_and_feature_engineering/`](./03_machine_learning/01_data_preprocessing_and_feature_engineering/) |
-| [ ] | `Day 3` | Group 02 | Linear & multivariate regression, gradient descent | [`02_linear_regression_and_regularization/`](./03_machine_learning/02_linear_regression_and_regularization/) |
-| [ ] | `Day 4` | Group 02 | Regression metrics, case study, Ridge, Lasso & Elastic Net | [`02_linear_regression_and_regularization/`](./03_machine_learning/02_linear_regression_and_regularization/) |
+| [x] | `Day 3` | Group 02 | Linear & multivariate regression, gradient descent | [`02_linear_regression_and_regularization/`](./03_machine_learning/02_linear_regression_and_regularization/) |
+| [x] | `Day 4` | Group 02 | Regression metrics, case study, Ridge, Lasso & Elastic Net | [`02_linear_regression_and_regularization/`](./03_machine_learning/02_linear_regression_and_regularization/) |
 | [ ] | `Day 5` | Group 03 | Logistic function, how it learns & multiclass classification | [`03_logistic_regression_and_classification/`](./03_machine_learning/03_logistic_regression_and_classification/) |
 | [ ] | `Day 6` | Group 03 | Classification thresholds & logistic regression case study | [`03_logistic_regression_and_classification/`](./03_machine_learning/03_logistic_regression_and_classification/) |
 | [ ] | `Day 7` | Buffer 1 | **Review:** Preprocessing + regression & classification pipelines | [`03_machine_learning/`](./03_machine_learning/) |

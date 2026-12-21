@@ -23,7 +23,7 @@
 | Group | Title | Folder Slug | Status | Topics |
 | :---: | :--- | :--- | :--- | :---: |
 | `01` | [Data Preprocessing & Feature Engineering](#group-01-data-preprocessing--feature-engineering) | `01_data_preprocessing_and_feature_engineering` | `Completed` | `8` |
-| `02` | [Linear Regression & Regularization](#group-02-linear-regression--regularization) | `02_linear_regression_and_regularization` | `In Progress` | `4` |
+| `02` | [Linear Regression & Regularization](#group-02-linear-regression--regularization) | `02_linear_regression_and_regularization` | `Completed` | `4` |
 | `03` | [Logistic Regression & Classification](#group-03-logistic-regression--classification) | `03_logistic_regression_and_classification` | `Upcoming` | `3` |
 | `04` | [KNN, Naive Bayes & SVM](#group-04-knn-naive-bayes--svm) | `04_knn_naive_bayes_and_svm` | `Upcoming` | `3` |
 | `05` | [Decision Trees](#group-05-decision-trees) | `05_decision_trees` | `Upcoming` | `3` |
@@ -31,7 +31,7 @@
 | `07` | [Clustering & Mixture Models](#group-07-clustering--mixture-models) | `07_clustering_and_mixture_models` | `Upcoming` | `8` |
 | `08` | [Dimensionality Reduction & Anomaly Detection](#group-08-dimensionality-reduction--anomaly-detection) | `08_dimensionality_reduction_and_anomaly_detection` | `Upcoming` | `5` |
 | `09` | [Representation Learning & Explainability](#group-09-representation-learning--explainability) | `09_representation_learning_and_explainability` | `Upcoming` | `3` |
-| | **Total** | | **1 Completed · 1 In Progress · 7 Upcoming** | **42** |
+| | **Total** | | **2 Completed · 7 Upcoming** | **42** |
 
 ---
 
@@ -65,7 +65,7 @@
 ### Group 02: Linear Regression & Regularization
 
 * **Folder Slug:** `02_linear_regression_and_regularization`
-* **Status:** `In Progress`
+* **Status:** `Completed`
 
 **Topics:**
 * [x] Linear Regression Basics & Multivariate Regression
@@ -76,8 +76,8 @@
 **Group Deliverables:**
 * [x] Theory & notes
 * [x] Hands-on dataset practice
-* [ ] Clean modular Python code (`02_linear_regression_and_regularization/`)
-* [ ] Daily Git commits pushed
+* [x] Clean modular Python code (`02_linear_regression_and_regularization/`)
+* [x] Daily Git commits pushed
 
 [↑ Group Overview](#group-overview)
 
